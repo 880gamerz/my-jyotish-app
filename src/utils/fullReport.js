@@ -109,3 +109,12 @@ export function buildFullReport(data, dashas, birthYear) {
     ],
     jobTiming: {
       en: `Strong career & job opportunities appear between ages ${jobWindows.length ? jobWindows.join(', ') : '22–28'}. Your 10th house (Karma) is ruled by ${lord10} and 11th house (Gains) by ${lord11}, favoring steady growth in leadership, administration, technical, or advisory roles.`,
+hi: आपकी कुंडली में नौकरी और करियर में बड़ी सफलता के योग उम्र ${jobWindows.length ? jobWindows.join(', ') : '22–28'} वर्ष के बीच बन रहे हैं। आपका दशम भाव (कर्म) ${lord10} और एकादश भाव (लाभ) ${lord11} के अधीन है, जो प्रशासन, तकनीकी, प्रबंधन या सलाहकार क्षेत्र में उन्नति देता है।,
+},
+marriageTiming: {
+en: Favorable marriage yoga is seen during ${marriageWindows.length ? marriageWindows.join(', ') : 'ages 24–29'}. Your 7th house lord is ${lord7} (${saturn.house === 7 ? 'Saturn in 7th gives a mature, loyal partner after slight delay' : 'bringing a supportive and balanced life partner'}).,
+hi: विवाह के प्रबल योग ${marriageWindows.length ? marriageWindows.join(', ') : '24–29 वर्ष की आयु'} के दौरान बन रहे हैं। आपके सप्तम भाव (विवाह) के स्वामी ${lord7} हैं (${saturn.house === 7 ? 'सप्तम भाव में शनि होने से विवाह थोड़ा विलंब से लेकिन अत्यंत स्थायी और जिम्मेदार जीवनसाथी के साथ होता है' : 'जो सहयोगी और समझदार जीवनसाथी का संकेत देते हैं'})।,
+},
+remedies,
+}
+}
