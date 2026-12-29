@@ -1,0 +1,5 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+body{background:#fdf6e9;color:#1e1b4b}
+input,select{border:1px solid #d97706;border-radius:6px;padding:8px;background:#fff;min-width:0}
