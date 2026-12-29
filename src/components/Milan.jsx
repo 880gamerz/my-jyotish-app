@@ -59,8 +59,12 @@ const kootDetails = {
 export default function Milan({ li }) {
   const L = a => a[li]
   const blank = { name: '', dob: '', time: '', city: { name: 'Delhi', lat: 28.61, lon: 77.21 } }
-  const [f, setF] = useState([blank, blank]), [res, setRes] = useState(null)
-  const set = (i, k, v) => { setF(f.map((p, j) => j === i ? { ...p, [k]: v } : p)); setRes(null) }
+  const [f, setF] = useState([blank, blank])
+  const [res, setRes] = useState(null)
+  const set = (i, k, v) => {
+    setF(f.map((p, j) => (j === i ? { ...p, [k]: v } : p)))
+    setRes(null)
+  }
 
   const submit = e => {
     e.preventDefault()
@@ -71,7 +75,9 @@ export default function Milan({ li }) {
 
     // Check Nadi & Bhakoot cancellations
     const [bMoon, gMoon] = d.map(x => x.rows[2])
-    const nadiCancelled = (bMoon.sign === gMoon.sign && bMoon.nak !== gMoon.nak) || (bMoon.nak === gMoon.nak && bMoon.sign !== gMoon.sign)
+    const nadiCancelled =
+      (bMoon.sign === gMoon.sign && bMoon.nak !== gMoon.nak) ||
+      (bMoon.nak === gMoon.nak && bMoon.sign !== gMoon.sign)
     const manglikBalanced = mang[0] === mang[1]
 
     setRes({ rows, total, mang, d, nadiCancelled, manglikBalanced })
@@ -116,56 +122,75 @@ export default function Milan({ li }) {
                 : res.total >= 18
                 ? L(['The match meets the minimum 18-point threshold, meaning marriage is workable, though specific low-scoring areas below will require patience and remedies.', 'यह मिलान न्यूनतम 18 गुणों की शर्त पूरी करता है। विवाह हो सकता है, लेकिन नीचे जिन कूटों में कम अंक मिले हैं, उनमें आपसी समझ और उपायों की आवश्यकता होगी।'])
                 : L(['Scoring below 18 points indicates fundamental differences in temperament, health energy, or family harmony. Marrying without proper remedies and planetary cross-checking can lead to frequent conflicts, emotional distance, or domestic stress.', '18 से कम गुण मिलना स्वभाव, स्वास्थ्य ऊर्जा या पारिवारिक तालमेल में गहरे अंतर को दर्शाता है। बिना उचित उपाय और ग्रह मिलान के विवाह करने पर वैवाहिक जीवन में लगातार तनाव, वैचारिक टकराव या अलगाव जैसी चुनौतियाँ आ सकती हैं।'])}
-{/* Moon Sign & Nakshatra Comparison */}
+            </p>
+          </div>
 
-{res.d.map((x, i) => (
+          {/* Moon Sign & Nakshatra Comparison */}
+          <div className="bg-white rounded-xl border border-amber-200 p-4 space-y-1.5 shadow-sm">
+            {res.d.map((x, i) => (
+              <div key={i} className="text-sm">
+                {f[i].name || L(who[i])}: {signs[x.rows[2].sign][li]} ({naks[x.rows[2].nak][li]}) •{' '}
+                <span className={res.mang[i] ? 'text-red-700 font-bold' : 'text-green-700 font-bold'}>
+                  {L(res.mang[i] ? ['Manglik', 'मांगलिक'] : ['Non-Manglik', 'मांगलिक नहीं'])}
+                </span>
+              </div>
+            ))}
+          </div>
 
-{f[i].name || L(who[i])}: {signs[x.rows[2].sign][li]} ({naks[x.rows[2].nak][li]}) •{' '}
-<span className={res.mang[i] ? 'text-red-700 font-bold' : 'text-green-700 font-bold'}>
-{L(res.mang[i] ? ['Manglik', 'मांगलिक'] : ['Non-Manglik', 'मांगलिक नहीं'])}
+          {/* Mangal Dosh Comparison & Consequences */}
+          <div className="bg-white rounded-xl border border-amber-200 p-4 space-y-1.5 shadow-sm">
+            <h4 className="font-bold text-[#881337]">
+              {L(['Mangal Dosh (Kuja Dosha) Analysis', 'मांगलिक दोष विश्लेषण और प्रभाव'])}
+            </h4>
+            <p className="text-sm leading-relaxed">
+              {res.manglikBalanced
+                ? L(res.mang[0]
+                  ? ['Both Boy and Girl are Manglik. According to Vedic astrology, Mangal Dosh cancels out when both partners have it, ensuring balanced energy.', 'वर और कन्या दोनों मांगलिक हैं। शास्त्रों के अनुसार दोनों के मांगलिक होने पर दोष स्वतः समाप्त (Cancel) हो जाता है और ऊर्जा संतुलित रहती है।']
+                  : ['Neither partner has Mangal Dosh. There is no Mars-related marital friction.', 'दोनों में से किसी की कुंडली में मांगलिक दोष नहीं है, जो वैवाहिक शांति के लिए शुभ है।'])
+                : L(['CONSEQUENCE WARNING: One partner is Manglik and the other is Non-Manglik. This creates an imbalance in Mars energy—if married without cancellation or remedies, it can cause aggressive arguments, ego battles, health stress for the non-Manglik spouse, or marital discord.', 'महत्वपूर्ण चेतावनी (परिणाम): एक साथी मांगलिक है और दूसरा नहीं। इससे मंगल की ऊर्जा में असंतुलन पैदा होता है—यदि बिना दोष निवारण के विवाह किया जाए, तो वैवाहिक जीवन में अत्यधिक क्रोध, अहं का टकराव, जीवनसाथी के स्वास्थ्य में परेशानी या गृह क्लेश की आशंका रहती है।'])}
+            </p>
+          </div>
 
-
-))}
-
-{/* Mangal Dosh Comparison & Consequences */}
-
-{L(['Mangal Dosh (Kuja Dosha) Analysis', 'मांगलिक दोष विश्लेषण और प्रभाव'])}
-{res.manglikBalanced
-? L(res.mang
-? ['Both Boy and Girl are Manglik. According to Vedic astrology, Mangal Dosh cancels out when both partners have it, ensuring balanced energy.', 'वर और कन्या दोनों मांगलिक हैं। शास्त्रों के अनुसार दोनों के मांगलिक होने पर दोष स्वतः समाप्त (Cancel) हो जाता है और ऊर्जा संतुलित रहती है।']
-: ['Neither partner has Mangal Dosh. There is no Mars-related marital friction.', 'दोनों में से किसी की कुंडली में मांगलिक दोष नहीं है, जो वैवाहिक शांति के लिए शुभ है।'])
-: L(['CONSEQUENCE WARNING: One partner is Manglik and the other is Non-Manglik. This creates an imbalance in Mars energy—if married without cancellation or remedies, it can cause aggressive arguments, ego battles, health stress for the non-Manglik spouse, or marital discord.', 'महत्वपूर्ण चेतावनी (परिणाम): एक साथी मांगलिक है और दूसरा नहीं। इससे मंगल की ऊर्जा में असंतुलन पैदा होता है—यदि बिना दोष निवारण के विवाह किया जाए, तो वैवाहिक जीवन में अत्यधिक क्रोध, अहं का टकराव, जीवनसाथी के स्वास्थ्य में परेशानी या गृह क्लेश की आशंका रहती है।'])}
-{/* Detailed 8 Koot Breakdown */}
-
-{L(['Why Each Koot Matched or Failed (With Consequences & Remedies)', 'प्रत्येक कूट के मिलने या न मिलने का कारण, परिणाम और उपाय'])}
-{res.rows.map(([en, hi, got, max]) => {
-const info = kootDetails[en]
-const isZero = got === 0
-const isFull = got === max
-const nadiExempt = en === 'Nadi' && isZero && res.nadiCancelled
-return (
-<div key={en} className={bg-white rounded-xl border p-4 space-y-1.5 ${isZero && !nadiExempt ? 'border-red-300 bg-red-50/30' : 'border-amber-200'}}>
-
-
-{L([en, hi])}
-({L(info.meaning)})
-
-<span className={px-3 py-0.5 rounded-full text-xs font-bold text-white ${isFull ? 'bg-green-700' : isZero && !nadiExempt ? 'bg-red-700' : 'bg-amber-600'}}>
-{got} / {max}
-
-{L(isZero ? info.bad : info.good)}
-{nadiExempt && (
-✓ {L(['Good News: Nadi Dosh is cancelled here due to same Moon sign/different Nakshatra rule.', 'शुभ संकेत: समान राशि/भिन्न नक्षत्र नियम के कारण यहाँ नाड़ी दोष स्वतः निरस्त (Cancel) हो रहा है।'])}
-)}
-{isZero && !nadiExempt && (
-{L(info.fix)}
-)}
-
-)
-})}
-
-
-)}
-
-)
+          {/* Detailed 8 Koot Breakdown */}
+          <div className="space-y-2.5">
+            <h4 className="font-bold text-[#1e1b4b]">
+              {L(['Why Each Koot Matched or Failed (With Consequences & Remedies)', 'प्रत्येक कूट के मिलने या न मिलने का कारण, परिणाम और उपाय'])}
+            </h4>
+            {res.rows.map(([en, hi, got, max]) => {
+              const info = kootDetails[en]
+              const isZero = got === 0
+              const isFull = got === max
+              const nadiExempt = en === 'Nadi' && isZero && res.nadiCancelled
+              return (
+                <div
+                  key={en}
+                  className={`rounded-xl border p-4 space-y-1.5 ${isZero && !nadiExempt ? 'border-red-300 bg-red-50/30' : 'border-amber-200 bg-white'}`}
+                >
+                  <div className="flex flex-wrap justify-between items-center gap-2">
+                    <div className="font-bold text-[#1e1b4b]">
+                      {L([en, hi])} <span className="font-normal text-xs text-slate-600">({L(info.meaning)})</span>
+                    </div>
+                    <span className={`px-3 py-0.5 rounded-full text-xs font-bold text-white ${isFull ? 'bg-green-700' : isZero && !nadiExempt ? 'bg-red-700' : 'bg-amber-600'}`}>
+                      {got} / {max}
+                    </span>
+                  </div>
+                  <p className="text-sm leading-relaxed">{L(isZero ? info.bad : info.good)}</p>
+                  {nadiExempt && (
+                    <p className="text-xs font-semibold text-green-700">
+                      ✓ {L(['Good News: Nadi Dosh is cancelled here due to same Moon sign/different Nakshatra rule.', 'शुभ संकेत: समान राशि/भिन्न नक्षत्र नियम के कारण यहाँ नाड़ी दोष स्वतः निरस्त (Cancel) हो रहा है।'])}
+                    </p>
+                  )}
+                  {isZero && !nadiExempt && (
+                    <p className="text-xs text-amber-900 bg-amber-50 rounded-lg p-2">
+                      {L(info.fix)}
+                    </p>
+                  )}
+                </div>
+              )
+            })}
+          </div>
+        </div>
+      )}
+    </div>
+  )
 }
